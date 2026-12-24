@@ -8,18 +8,17 @@ from db import Db
 def transaction(from_account, to_account, amount):
     from_account.withdraw(amount)
     to_account.deposit(amount)
+    print("Transaction success...")
 
 
 try:
     connection = Db()
-    # muha = Client("Almin", "Muhovic", "1234567891236")
-    # connection.create_client(muha)
+    muha = Client("Almin", "Muhovic", "1234567891236")
+    marko = Client("Marko", "Markovic", "2232547892345")
+    # connection.create_client(marko)
 
-    # connection.find_client("1234567891236")
-
-    client_data = connection.find_client("1234567891236")
-    client_id = client_data["id"]
-    new_account = connection.create_account("12-45237594-262", 0, client_id)
+    last_client = connection.find_client("2232547892345")
+    transaction(marko, muha, 500)
 
 except ValueError as e:
     print("Error: ", e)

@@ -30,12 +30,10 @@ class Db:
             raise ValueError("Client not found")
 
     def create_account(self, account_number, balance, client_id):
-
         cursor = self.__conn.cursor()
         cursor.execute(
             "INSERT INTO accounts (account_number, balance, client_id) VALUES (%s, %s, %s)",
             (account_number, balance, client_id),
         )
-
         self.__conn.commit()
         print("Account created...")
